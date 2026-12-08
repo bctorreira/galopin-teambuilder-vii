@@ -196,7 +196,6 @@ function formDetail(app, key, select) {
     columns: [
       { label: t('tmNumber'), key: (x) => x.number, cell: (x) => tmLabel(t, x.number), tdClass: () => 'muted' },
       ...moveColumns(app, (x) => x.move),
-      ownedColumn(app),
     ],
     rows: f.tms.map((n) => tmSet.get(n)).filter(Boolean),
     ...only((x) => x.move),
@@ -204,7 +203,8 @@ function formDetail(app, key, select) {
   const tutorTableEl = sortableTable(app, 'dex-tutor', {
     cls: 'moves',
     columns: [placeColumn(app), ...moveColumns(app, (x) => x.move)],
-    rows: byPlace(app, f.tutors.map((s) => tutorSet.get(s)).filter(Boolean)),
+    // Post-game tutors are left out here (the tutor list can still show them).
+    rows: byPlace(app, f.tutors.map((s) => tutorSet.get(s)).filter((x) => x && x.reachable)),
     ...only((x) => x.move),
   });
 
